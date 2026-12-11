@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1342" height="277" viewBox="28 96 1342 277" role="img" aria-labelledby="title desc">
+<title id="title">HLS playlists and segments</title>
+<desc id="desc">A master playlist references 480p SDR and 1080p HDR media playlists. Each box groups a playlist with its referenced segment files. Four-second intervals are illustrative.</desc>
+<style>text{font-family:Inter,"Hiragino Sans","Noto Sans JP",sans-serif}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 8 5 1 9" fill="none" stroke="#b8c5d6" stroke-width="1.5"/></marker></defs>
+<text x="744" y="119" font-size="19" fill="#becada" text-anchor="middle" font-weight="400">0s</text>
+<text x="922" y="119" font-size="19" fill="#becada" text-anchor="middle" font-weight="400">4s</text>
+<text x="1100" y="119" font-size="19" fill="#becada" text-anchor="middle" font-weight="400">8s</text>
+<text x="1278" y="119" font-size="19" fill="#becada" text-anchor="middle" font-weight="400">12s</text>
+<rect x="40" y="206" width="284" height="84" rx="8" fill="#29384b" stroke="#94a6bd"/>
+<text x="182" y="257" font-size="28" fill="#f7faff" text-anchor="middle" font-weight="500">master.m3u8</text>
+<path d="M324 248 H361" fill="none" stroke="#b8c5d6" stroke-width="2"/>
+<path d="M361 188 V308" fill="none" stroke="#b8c5d6" stroke-width="2"/>
+<path d="M361 188 H396" fill="none" stroke="#b8c5d6" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="408" y="135" width="950" height="106" rx="8" fill="#222e3e" stroke="#a6cfff"/>
+<text x="438" y="183" font-size="27" fill="#a6cfff" text-anchor="start" font-weight="500">480p · SDR</text>
+<text x="438" y="216" font-size="21" fill="#e0e8f3" text-anchor="start" font-weight="400">480p.m3u8</text>
+<path d="M712 147 V229" fill="none" stroke="#60738c" stroke-width="2"/>
+<rect x="752" y="147" width="162" height="82" rx="8" fill="#2b4668" stroke="#a6cfff"/>
+<rect x="764" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="764" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="784" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="784" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="804" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="804" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="824" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="824" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="844" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="844" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="864" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="864" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="884" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="884" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<text x="833" y="196" font-size="25" fill="#a6cfff" text-anchor="middle" font-weight="500">seg 01</text>
+<rect x="930" y="147" width="162" height="82" rx="8" fill="#2b4668" stroke="#a6cfff"/>
+<rect x="942" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="942" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="962" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="962" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="982" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="982" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1002" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1002" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1022" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1022" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1042" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1042" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1062" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1062" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<text x="1011" y="196" font-size="25" fill="#a6cfff" text-anchor="middle" font-weight="500">seg 02</text>
+<rect x="1108" y="147" width="162" height="82" rx="8" fill="#2b4668" stroke="#a6cfff"/>
+<rect x="1120" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1120" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1140" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1140" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1160" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1160" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1180" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1180" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1200" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1200" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1220" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1220" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1240" y="155" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<rect x="1240" y="217" width="7" height="4" rx="1" fill="#a6cfff" stroke="none"/>
+<text x="1189" y="196" font-size="25" fill="#a6cfff" text-anchor="middle" font-weight="500">seg 03</text>
+<text x="1320" y="196" font-size="30" fill="#becada" text-anchor="middle" font-weight="400">…</text>
+<path d="M361 308 H396" fill="none" stroke="#b8c5d6" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="408" y="255" width="950" height="106" rx="8" fill="#222e3e" stroke="#e2bfff"/>
+<text x="438" y="303" font-size="27" fill="#e2bfff" text-anchor="start" font-weight="500">1080p · HDR</text>
+<text x="438" y="336" font-size="21" fill="#e0e8f3" text-anchor="start" font-weight="400">1080p-hdr.m3u8</text>
+<path d="M712 267 V349" fill="none" stroke="#60738c" stroke-width="2"/>
+<rect x="752" y="267" width="162" height="82" rx="8" fill="#50375f" stroke="#e2bfff"/>
+<rect x="764" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="764" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="784" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="784" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="804" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="804" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="824" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="824" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="844" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="844" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="864" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="864" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="884" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="884" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<text x="833" y="316" font-size="25" fill="#e2bfff" text-anchor="middle" font-weight="500">seg 01</text>
+<rect x="930" y="267" width="162" height="82" rx="8" fill="#50375f" stroke="#e2bfff"/>
+<rect x="942" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="942" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="962" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="962" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="982" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="982" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1002" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1002" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1022" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1022" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1042" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1042" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1062" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1062" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<text x="1011" y="316" font-size="25" fill="#e2bfff" text-anchor="middle" font-weight="500">seg 02</text>
+<rect x="1108" y="267" width="162" height="82" rx="8" fill="#50375f" stroke="#e2bfff"/>
+<rect x="1120" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1120" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1140" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1140" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1160" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1160" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1180" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1180" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1200" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1200" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1220" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1220" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1240" y="275" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<rect x="1240" y="337" width="7" height="4" rx="1" fill="#e2bfff" stroke="none"/>
+<text x="1189" y="316" font-size="25" fill="#e2bfff" text-anchor="middle" font-weight="500">seg 03</text>
+<text x="1320" y="316" font-size="30" fill="#becada" text-anchor="middle" font-weight="400">…</text>
+</svg>

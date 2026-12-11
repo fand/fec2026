@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1204" height="290" viewBox="0 0 1204 290" role="img" aria-labelledby="title desc">
+  <title id="title">ACES-style color workflow in Engine</title>
+  <desc id="desc">iPhone, Sony and ARRI sources are converted into a common scene-linear working space in Engine. Output transforms adapt the result for SDR, HDR and Export. The working space is ACEScg (AP1 primaries).</desc>
+  <style>
+    text{font-family:Inter,"Hiragino Sans","Noto Sans JP",sans-serif;font-weight:400}
+    .label{font-size:25px;fill:#f7faff}
+    .small{font-size:17px;fill:#becada}
+    .sub{font-size:14px;fill:#becada}
+    .stage{font-size:17px;fill:#94a6bd;letter-spacing:2px}
+    .wire{fill:none;stroke:#94a6bd;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .icon{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#94a6bd" stroke-width="1.5"/></marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#a6cfff" stroke-width="1.5"/></marker>
+    <marker id="mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#b9d9c5" stroke-width="1.5"/></marker>
+    <marker id="lilac" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#e2bfff" stroke-width="1.5"/></marker>
+  </defs>
+  <text class="stage" x="18" y="30">INPUT</text>
+  <text class="stage" x="596" y="30" text-anchor="middle">WORKING SPACE</text>
+  <text class="stage" x="990" y="30">OUTPUT</text>
+  <g class="wire" marker-end="url(#arrow)">
+    <path d="M240 78 H271"/>
+    <path d="M385 78.0 C429.5 78.0 429.5 116.0 474 116.0"/>
+    <path d="M240 158 H271"/>
+    <path d="M385 158.0 H474"/>
+    <path d="M240 238 H271"/>
+    <path d="M385 238.0 C429.5 238.0 429.5 200.0 474 200.0"/>
+  </g>
+  <g fill="#222e3e" stroke="#94a6bd" stroke-width="1.2">
+    <rect x="18" y="44" width="222" height="68" rx="8"/>
+    <rect x="277" y="50" width="108" height="56" rx="6"/>
+    <rect x="18" y="124" width="222" height="68" rx="8"/>
+    <rect x="277" y="130" width="108" height="56" rx="6"/>
+    <rect x="18" y="204" width="222" height="68" rx="8"/>
+    <rect x="277" y="210" width="108" height="56" rx="6"/>
+  </g>
+  <g class="icon" color="#a6cfff" transform="translate(47 52.0)"><rect width="29" height="52" rx="5"/><path d="M9 6 H20 M11 45 H18"/></g>
+  <text class="label" x="104" y="76">iPhone</text>
+  <text class="sub" x="104" y="100">HLG / Apple Log</text>
+  <g class="icon" color="#b9d9c5" transform="translate(38 139.0)"><rect x="0" y="5" width="45" height="31" rx="4"/><path d="M9 5 14 0 H29 L34 5"/><circle cx="24" cy="20" r="10"/><path d="M5 12 H10"/></g>
+  <text class="label" x="104" y="156">Sony</text>
+  <text class="sub" x="104" y="180">S-Log3</text>
+  <g class="icon" color="#e2bfff" transform="translate(38 218.0)"><rect x="0" y="5" width="36" height="29" rx="4"/><path d="M36 12 49 6 V33 L36 27 M7 5 V0 H27 V5 M10 34 V39 H30"/><circle cx="18" cy="19" r="8"/></g>
+  <text class="label" x="104" y="236">ARRI</text>
+  <text class="sub" x="104" y="260">LogC</text>
+  <g class="small" text-anchor="middle">
+    <text x="331" y="73">Input<tspan x="331" dy="21">transform</tspan></text>
+    <text x="331" y="153">Input<tspan x="331" dy="21">transform</tspan></text>
+    <text x="331" y="233">Input<tspan x="331" dy="21">transform</tspan></text>
+  </g>
+  <rect x="482" y="60" width="228" height="196" rx="10" fill="#29384b" stroke="#a6cfff" stroke-width="1.5"/>
+  <text x="596" y="94" text-anchor="middle" font-size="26" fill="#f7faff">Engine</text>
+  <g transform="translate(488.36 56.42) scale(0.78)">
+    <rect x="54" y="61" width="168" height="94" rx="4" fill="#182536" stroke="#60738c"/>
+    <rect x="62" y="69" width="152" height="50" rx="2" fill="#2b4668"/>
+    <path d="M62 119 102 79 136 109 166 89 214 119" fill="#a6cfff" fill-opacity=".65"/>
+    <circle cx="192" cy="82" r="6" fill="#e2bfff"/>
+    <path d="M62 126 H214 M62 138 H214" stroke="#60738c" stroke-width="1"/>
+    <rect x="70" y="124" width="62" height="7" rx="2" fill="#a6cfff"/>
+    <rect x="107" y="136" width="89" height="7" rx="2" fill="#b9d9c5"/>
+    <path d="M147 122 V148" stroke="#f7faff" stroke-width="1.5"/>
+  </g>
+  <text x="596" y="208" text-anchor="middle" font-size="20" fill="#a6cfff">Scene-linear</text>
+  <text class="small" x="596" y="234" text-anchor="middle">ACEScg (AP1)</text>
+  <g class="wire">
+    <path d="M710 116.0 C756.0 116.0 756.0 78.0 802 78.0" stroke="#a6cfff" marker-end="url(#blue)"/>
+    <path d="M916 78 H974" stroke="#a6cfff" marker-end="url(#blue)"/>
+    <path d="M710 158.0 H802" stroke="#b9d9c5" marker-end="url(#mint)"/>
+    <path d="M916 158 H974" stroke="#b9d9c5" marker-end="url(#mint)"/>
+    <path d="M710 200.0 C756.0 200.0 756.0 238.0 802 238.0" stroke="#e2bfff" marker-end="url(#lilac)"/>
+    <path d="M916 238 H974" stroke="#e2bfff" marker-end="url(#lilac)"/>
+  </g>
+  <rect x="808" y="50" width="108" height="56" rx="6" fill="#2b4668" stroke="#a6cfff"/>
+  <rect x="808" y="130" width="108" height="56" rx="6" fill="#29463d" stroke="#b9d9c5"/>
+  <rect x="808" y="210" width="108" height="56" rx="6" fill="#50375f" stroke="#e2bfff"/>
+  <g font-size="17" text-anchor="middle">
+    <text x="862" y="73" fill="#a6cfff">Output<tspan x="862" dy="21">transform</tspan></text>
+    <text x="862" y="153" fill="#b9d9c5">Output<tspan x="862" dy="21">transform</tspan></text>
+    <text x="862" y="233" fill="#e2bfff">Output<tspan x="862" dy="21">transform</tspan></text>
+  </g>
+  <g class="icon" color="#a6cfff" transform="translate(990 56.0)"><rect width="52" height="35" rx="3" fill="#2b4668"/><path d="M26 35 V45 M14 45 H38"/></g>
+  <text class="label" x="1064" y="87">SDR</text>
+  <g class="icon" color="#b9d9c5" transform="translate(990 136.0)"><rect width="52" height="35" rx="3" fill="#29463d"/><path d="M26 35 V45 M14 45 H38 M26 7 V25 M17 16 H35 M20 10 32 22 M20 22 32 10"/></g>
+  <text class="label" x="1064" y="167">HDR</text>
+  <g class="icon" color="#e2bfff" transform="translate(995 213.0)"><path d="M0 0 H27 L42 15 V51 H0 Z" fill="#50375f"/><path d="M27 0 V15 H42 M21 23 V42 M13 34 21 42 29 34"/></g>
+  <text class="label" x="1064" y="247">Export</text>
+</svg>

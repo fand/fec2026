@@ -1,0 +1,15 @@
+नमस्ते — 同じ字形・位置・サイズで比較する図3点。
+01-word: 文字のみ。
+02-consonants-vowel: 子音 न, म, स, त と母音記号 े の視覚的な部分に枠。
+03-grapheme-clusters: Extended Grapheme Cluster न / म / स्ते の3枠。
+
+न, म に含まれる内在母音は独立した記号を持たないため別枠にしない。
+virama ् は子音 स の内在母音を抑制し、स्त の結合に関わる。独立した可視記号としては囲まない。
+このフォントでは स्त は1つの結合グリフ。2枚目は子音の視覚的な部分を示す模式図であり、グリフ境界・コードポイントの矩形ではない。
+Grapheme ClusterはUnicode UAX #29のGB9cを含む拡張書記素クラスタ。ブラウザーのIntl.Segmenter('hi')でも3分割を確認。
+https://unicode.org/reports/tr29/
+https://www.unicode.org/versions/Unicode16.0.0/UnicodeStandard-16.0.pdf
+
+SVG 1400×540、PNG 2800×1080。タイトル・フッターなし。slide.mdには未挿入。
+CoreTextとKohinoor Devanagari Regularで語全体をshapingし、輪郭をSVG化。フォント置換による配置のずれを防ぐ。
+shape.swift -> glyphs.json -> generate.py -> SVG/index.html。PNGはブラウザーでラスタライズ。

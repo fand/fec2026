@@ -1,0 +1,20 @@
+Hindiの表記「हिन्दी」を使用（「हिंदी」とは別の綴り）。
+01-word: 文字のみ。
+02-consonants-vowel: 子音 ह / न / द、母音記号 ि / ी の視覚的な部分を囲む。
+03-grapheme-clusters: Extended Grapheme Cluster हि / न्दी の2枠。
+
+3枚とも同じアウトライン・同じ座標。SVG 1400×430、PNG 2800×860。
+タイトル・フッターなし。slide.mdは未変更。
+字体: Kohinoor Devanagari Regular。CoreTextで語全体をshapingしてアウトライン化。
+
+母音記号の矩形は子音の矩形と重なる。ि は文字列では ह の後、画面では左側・上側に表示される。
+न्द はこのフォントでは1つの結合グリフ。子音の枠は模式的な領域であり、グリフ境界やコードポイントの矩形ではない。
+virama ् は結合字に反映され、単独の可視記号としては囲まない。
+Intl.Segmenter('hi', {granularity:'grapheme'})で हि / न्दी を確認。
+
+参照:
+https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-12/
+https://unicode.org/reports/tr29/
+
+再生成: shape.swift -> glyphs.json -> generate.py -> SVG/index.html。
+PNGはブラウザーでラスタライズ。preview.pngは3枚の一覧。

@@ -1,0 +1,4 @@
+Generated with the built-in image_gen tool.
+Source: beach-source.png
+
+Use case: photorealistic-natural. Asset type: source photograph for an educational video-editing diagram. Generate one realistic 16:9 landscape photograph of a beautiful beach: pale golden sand in the foreground, clear turquoise ocean with small breaking waves and white foam, a distant rocky green headland, natural blue sky with a few soft clouds. Low warm afternoon sunlight, a few bright glints on the water suitable for demonstrating horizontal bloom, realistic photographic dynamic range and detailed sand and water texture. Eye-level shoreline perspective, clear simple composition readable as a small thumbnail. No people, no buildings, no text, no borders, no diagram or UI. Only the photograph.

@@ -1,0 +1,13 @@
+{
+  "author": "aaron-rust",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/aaron-rust/hdr-sample-images",
+  "source_url": "https://media.githubusercontent.com/media/aaron-rust/hdr-sample-images/main/image_gallery_hdr_sdr_raw_png_avif_jpeg/02_AVIF/HDR_LIGHTROOM_BT.2020_PQ_10BIT_QUALITY-100_LOSSY_GRID/IMAGE_010.avif",
+  "source_sha256": "53d59c72f1549108815eeeb46f73e1f093cdddb60a3143339318508d89458549",
+  "source_encoding": "10-bit BT.2020 / ST2084 PQ / BT.2020 non-constant luminance (CICP 9/16/9)",
+  "processing": "PQ-preserving resize to 1200x800; crop rows 150:650; no exposure shift. SDR: linear BT.709 clip at 100 nits then sRGB 8-bit. HDR: PQ 10-bit AVIF. Static/SDR preview: global Reinhard luminance shoulder.",
+  "histogram": "120 log-spaced luminance bins 0.1\u20134000 nits; common log1p pixel-count scale. HDR measured from PQ samples before lossy AVIF re-encode; SDR measured after 8-bit quantization.",
+  "max_luminance_nits": 2909.323202486347,
+  "hdr_pixels_above_100_nits": 0.61856,
+  "sdr_white_pixels": 0.32290166666666664
+}

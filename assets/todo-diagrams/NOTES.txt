@@ -1,0 +1,32 @@
+slide.md TODO用の図案。slide.mdには未挿入。
+
+track-compositing.svg / .png
+  「3. トラックを合成」用。架空のトラック例。実アプリUIではない。
+color-matching.svg / .png
+  「RGB + 輝度」用。等色実験の概念図。装置の歴史的再現ではない。
+  RGBスライダーの位置は概念表示で、実測値ではない。
+  負の等色量（原色を試験光側に加える操作）は省略。
+gamma-curve.svg / .png
+  「ガンマ補正」用。sRGBから線形光量への復号曲線。
+  L = V / 12.92 (V <= 0.04045), otherwise ((V + 0.055) / 1.055)^2.4。
+  単純な2.2乗は近似。グラフは区分的な厳密式を使う。
+depth-of-field.svg / .png
+  「例1: DoF の実装」用。薄レンズと錯乱円の概念図。
+  右端の像は見やすさのため拡大した模式表示。
+  GPUアルゴリズムの計算量や必要サンプル数を説明する図ではない。
+
+SVG: 1400×540、文字を編集可能。フォントは利用環境に依存。
+PNG: 2800×1080、ブラウザーでSVGをラスタライズ。
+index.html: 4点の一覧。preview.png: 確認用コンタクトシート。
+generate.py: SVGとindex.htmlを再生成。PNGは別途ラスタライズが必要。
+slide.mdで使う図はWebPに変換して置く: img-opt X.png X.webp -q 80 --width 1600
+
+参照（図は独自作成）:
+等色実験: Brian Wandell, Foundations of Image Systems Engineering, 28.3
+https://wandell.github.io/FISE-git/chapters/human-05-wavelength-encoding.html
+sRGB: W3C, Specification of sRGB
+https://www.w3.org/Graphics/Color/srgb.pdf
+DoF: Physically Based Rendering, 5.2.3
+https://www.pbr-book.org/4ed/Cameras_and_Film/Projective_Camera_Models
+
+対象外: InVideo紹介動画、Glyphsアプリ画面、Android HDRの調査TODO。

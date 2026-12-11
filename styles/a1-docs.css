@@ -1,0 +1,733 @@
+/* A1. VFX Docs exact: stripe BG, #999 frame with difference blend, header line. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&family=Noto+Sans+JP:wght@300;400;700;900&family=Instrument+Serif:ital@0;1&family=Shippori+Mincho+B1:wght@800&display=swap");
+
+/* Japanese text spacing and line breaks. */
+:where(:root) {
+  text-autospace: normal;
+  text-spacing-trim: trim-start;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+:where(pre) {
+  text-autospace: no-autospace;
+  text-spacing-trim: space-all;
+}
+
+:where(time) {
+  text-autospace: no-autospace;
+}
+
+:where(
+  input:not([type="button" i], [type="submit" i], [type="reset" i]),
+  textarea,
+  [contenteditable]
+) {
+  text-autospace: no-autospace;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+  text-wrap: balance;
+  /* Break Japanese headings at phrase boundaries (needs lang="ja"). keep-all is the fallback. */
+  word-break: keep-all;
+  word-break: auto-phrase;
+}
+
+/* Body text: break at phrase boundaries too. No keep-all fallback here:
+   long Japanese sentences have no spaces and would overflow. */
+:where(p, li) {
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+
+[class*="theme-"] {
+  --bg: #000;
+  --fg: #fff;
+  --accent: #fff;
+  --link: #fff;
+  --muted: #8a8a8a;
+  --border: rgba(255, 255, 255, 0.25);
+  --code-bg: #111;
+  --code-fg: #fff;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --frame: 0.35rem;
+}
+#glide { font-family: Inter, "Noto Sans JP", sans-serif; }
+/* Glide sizes the stage with 100vh, which on mobile Chrome includes the space
+   under the address bar: centered slides sit low and the bottom is cut off.
+   dvh follows the visible area, like the fixed frame and footer. */
+body #stage { height: 100dvh; }
+
+/* CSS fallback until the script's opaque top-layer popover is mounted. */
+body:has(#glide:not([data-slide-ready]))::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: #080808;
+  cursor: wait;
+}
+@media print {
+  body:has(#glide:not([data-slide-ready]))::before { display: none; }
+}
+
+.slide {
+  isolation: isolate;
+  background: linear-gradient(-45deg, #000 49%, var(--stripe) 50%, #000 51%) 0 0 / 10px 10px;
+}
+/* Ferris in the bottom right, above the page counter. */
+.slide img.ferris {
+  position: absolute;
+  right: 10%;
+  bottom: 12%;
+  width: 32%;
+  height: auto;
+  pointer-events: none;
+}
+.slide img.invideo-logo {
+  width: 50%;
+  margin-bottom: 1em;
+}
+.slide img.invideo-editor {
+  width: 100%;
+}
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: var(--frame);
+  z-index: -1;
+  background: #000;
+  border: 1px solid var(--border);
+}
+
+.slide h1 { font-size: 2.4rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; }
+.slide h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--border);
+}
+.slide.layout-center h1 { font-size: 2.8rem; }
+
+/* Body text size. Only top-level lists, so nested lists do not compound. */
+.slide :is(p, table, :not(li) > ul, :not(li) > ol) { font-size: 1.15em; }
+
+.slide ul { list-style: none; padding-left: 1.2em; }
+
+/* Column widths for a two-column slide, picked by a marker element. */
+.slide.layout-two-column:has(.cols-2-3) { grid-template-columns: 2fr 3fr; }
+/* Center the two columns on each other at any screen shape. object-fit: contain
+   draws the picture at the center of its box, so the boxes' centers are enough.
+   Spacer <br>s from the PC-only alignment are not needed. */
+.slide.layout-two-column:has(.cols-2-3) > .col { align-self: center; }
+.slide.layout-two-column:has(.cols-2-3) > .col > :is(br, p:has(> .cols-2-3:only-child)) { display: none; }
+/* Rows hug the content and sit right under the heading, like the old top-aligned layout.
+   The heading margin stands in for the hidden marker paragraph's margin. */
+.slide.layout-two-column:has(.cols-2-3) { grid-template-rows: auto auto; align-content: start; }
+.slide.layout-two-column:has(.cols-2-3) > .col-head { margin-bottom: 1rem; }
+/* Outer margins would shift a column's center. */
+.slide.layout-two-column:has(.cols-2-3) > .col > :first-child { margin-top: 0; }
+.slide.layout-two-column:has(.cols-2-3) > .col > :last-child { margin-bottom: 0; }
+.slide li { position: relative; line-height: 1.7; }
+.slide li + li { margin-top: 0.35em; }
+.slide li > ul { margin-top: 0.15em; }
+.slide li li + li { margin-top: 0.1em; }
+/* Small muted square; nested items get a short line. */
+.slide li::before {
+  content: "";
+  position: absolute;
+  left: -1em;
+  top: calc((1lh - 0.28em) / 2);
+  width: 0.28em;
+  height: 0.28em;
+  background: var(--muted);
+}
+/* Numbered lists keep their numbers; no square on top of them. */
+.slide ol > li::before { content: none; }
+.slide li li { font-size: 0.85em; }
+.slide li li::before { width: 0.5em; height: 1px; top: calc((1lh - 1px) / 2); }
+.slide strong { color: #000; background: #fff; padding: 0 0.2em; }
+.slide a { text-decoration: underline; text-underline-offset: 0.15em; }
+.slide :not(pre) > code { font-family: var(--mono); background: #2a2a2a; border-radius: 4px; }
+
+#overlay .counter, #overlay .header { font-family: var(--mono); letter-spacing: 0.1em; }
+
+/* --- A1 overrides --- */
+[class*="theme-"] { --stripe: rgba(255, 255, 255, 0.13); --frame: 8px; --line: rgba(255, 255, 255, 0.25); }
+/* Embed: shrink the frame with the slide on small iframes; 8px at most, like full screen. */
+#glide.embed, #glide.embed [class*="theme-"] { --frame: min(0.25rem, 8px); }
+#glide { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+
+/* Same BG as the docs body: no inner panel, text sits on the stripes.
+   Clear between the stripes, so the noise canvas (black + noise) shows through. */
+.slide { background: linear-gradient(-45deg, transparent 49%, var(--stripe) 50%, transparent 51%) 0 0 / 10px 10px; }
+.slide::before { display: none; }
+
+/* Docs #Frame: fixed #999 border, difference blend, over every slide and transition. */
+#glide::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  border: var(--frame) solid #999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+/* A full-screen blend costs a pass every frame, so phones use flat gray. */
+#glide[data-low-power]::after { mix-blend-mode: normal; }
+
+/* Docs header: thin line under the top bar. */
+#overlay .header {
+  top: var(--frame);
+  left: calc(var(--frame) + 8px);
+  right: calc(var(--frame) + 8px);
+  padding: 0.5rem 8px;
+  border-bottom: 1px solid var(--line);
+  justify-content: flex-end;
+}
+.slide.layout-normal { padding-top: 1.6rem; }
+.slide h2 { border-bottom-color: var(--line); }
+.slide :not(pre) > code { background: rgba(0, 0, 0, 0.8); border-radius: 2px; }
+.slide pre { background: rgba(0, 0, 0, 0.8); border-radius: 2px; }
+
+/* All headings share the opening title's typography. */
+.slide h1,
+.slide h2,
+.slide h3,
+.slide h4,
+.slide h5,
+.slide h6 {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+}
+.slide h1 em, .slide h2 em { font-style: italic; }
+
+/* Opening title: one centered row, with the English subtitle outside its height.
+   Container units keep the same proportions on mobile and in print clones. */
+.theme-light {
+  /*--bg: #faf9f6;*/
+  --bg: #d0d0f6;
+  --fg: #252830;
+  --accent: #252830;
+  --link: #252830;
+  --muted: #626773;
+  --border: rgba(37, 40, 48, 0.2);
+  --line: rgba(37, 40, 48, 0.2);
+  --stripe: rgba(37, 40, 48, 0.065);
+  color: var(--fg);
+  color-scheme: light;
+}
+.slide.theme-light {
+  /* Fallback surface. The title shader draws the live colored noise over white. */
+  background: linear-gradient(-45deg, transparent 49%, var(--stripe) 50%, transparent 51%) 0 0 / 10px 10px,
+    var(--bg);
+}
+.theme-light .title-english,
+.theme-light .title-credit {
+  color: var(--muted);
+}
+.slide.theme-light strong { color: var(--bg); background: var(--fg); }
+.slide.theme-light :not(pre) > code { color: var(--fg); background: rgba(37, 40, 48, 0.08); }
+.slide.theme-light pre { color: var(--code-fg); }
+/* One live canvas behind the GPU stage. Only the foreground is captured. */
+#glide[data-background-layer] .slide:not(:has(.title-cover)) {
+  background: linear-gradient(-45deg, transparent 49%, var(--stripe) 50%, transparent 51%) 0 0 / 10px 10px;
+}
+#glide[data-background-layer] .slide[data-background-scene]:not([data-background-scene="noise"]) {
+  background: transparent;
+}
+.glide-print .slide[data-background-scene] {
+  background: var(--section-background-print) center / 100% 100% no-repeat, var(--bg, #000) !important;
+}
+.glide-print .slide[data-background-scene="noise"] {
+  background: linear-gradient(-45deg, transparent 49%, var(--stripe) 50%, transparent 51%) 0 0 / 10px 10px,
+    var(--section-background-print) center / 100% 100% no-repeat, var(--bg, #000) !important;
+}
+.title-cover {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  container-type: inline-size;
+  font-family: Inter, "Noto Sans JP", sans-serif;
+  font-weight: 300;
+  text-align: left;
+}
+/* Owned by the opening slide, so it also leaves with slide transitions. */
+.slide .title-cover .title-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.title-lockup {
+  position: absolute;
+  top: 50%;
+  left: 5%;
+  right: 4%;
+  transform: translateY(-50%);
+}
+.slide .title-cover .title-heading {
+  display: grid;
+  grid-template-columns: 22% minmax(0, 1fr);
+  align-items: center;
+  margin: 0;
+  font-size: 8.2cqw;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.title-lead {
+  font-size: 3.9cqw;
+  letter-spacing: 0.8em;
+  transform: scaleX(0.85);
+  transform-origin: left center;
+}
+.title-cover[data-title-captured] .title-heading,
+.title-cover[data-title-captured] .title-english,
+.title-cover[data-title-captured] .title-credit {
+  opacity: 0;
+}
+.title-main {
+  justify-self: end;
+  letter-spacing: 0.22em;
+  font-size: 1.6em;
+  /* Shorter line box lifts the subtitle; translateY lifts the glyphs. */
+  line-height: 1;
+  transform: translateY(-0.06em) scaleX(0.6);
+  transform-origin: right center;
+  /* Cancel the scaled trailing tracking to align the last glyph with the subtitle. */
+  margin-right: calc(-0.22em * 0.9);
+}
+.slide .title-english {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin: 0.6cqw 0 0;
+  font-size: 1.65cqw;
+  line-height: 1.4;
+  letter-spacing: 0.11em;
+  text-align: right;
+  white-space: nowrap;
+}
+.slide .title-credit {
+  position: absolute;
+  left: var(--foot-x, 3%);
+  bottom: 4.5%;
+  margin: 0;
+  font-size: var(--foot-size);
+  /* Same line box as the footer so the baselines match. */
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+/* Portrait phones: the title runs top to bottom in one line, subtitle along its left side.
+   No scale transforms here, so the layout box matches the glyphs. */
+@media screen and (orientation: portrait) and (max-width: 900px) {
+  /* Embed (?embed) keeps the 16:9 desktop layout on phones. */
+  :where(:root:not(:has(#glide.embed))) {
+    #glide .title-lockup {
+      writing-mode: vertical-rl;
+      left: 50%;
+      right: auto;
+      transform: translate(-50%, -50%);
+    }
+    #glide .title-cover .title-heading {
+      display: flex;
+      align-items: center;
+      font-size: 12cqw;
+      line-height: 1;
+    }
+    #glide .title-lead {
+      font-size: 0.5em;
+      letter-spacing: 0.6em;
+      margin-bottom: 0.6em;
+      transform: none;
+    }
+    #glide .title-main {
+      font-size: 1.25em;
+      letter-spacing: 0.12em;
+      margin: 0 0 -0.12em;
+      transform: none;
+    }
+    #glide .title-cover .title-english {
+      top: auto;
+      right: 100%;
+      bottom: 0;
+      margin: 0 2cqw 0 0;
+      font-size: 3.2cqw;
+    }
+  }
+}
+
+/* Footer: section name (bottom left) and page count (bottom right) share one baseline. */
+[class*="theme-"] {
+  /* Same spot as the title credit (.title-credit). */
+  --foot-x: 3%;
+  --foot-y: 4.5%;
+  --foot-size: 0.45rem;
+  --foot-font: 400 var(--foot-size)/1 var(--mono);
+}
+#overlay .section-label,
+#overlay .counter {
+  bottom: var(--foot-y);
+  font: var(--foot-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+#overlay .section-label {
+  left: var(--foot-x);
+  /* Like the fade transition: appear in the second half (t = 0.5–1.0). */
+  --half: calc(var(--section-label-duration, 0s) / 2);
+  transition: opacity var(--half) ease var(--half);
+}
+/* Section title slides already show the name. section-label.mjs sets the flag and duration. */
+#glide[data-section-label-hidden] #overlay .section-label {
+  opacity: 0;
+  /* Disappear in the first half (t = 0–0.5). */
+  transition: opacity var(--half) ease 0s;
+}
+#overlay .counter { right: var(--foot-x); }
+
+/* Seek bar (seek-bar.mjs): tap the counter to show it in the footer, left of the counter. */
+#overlay .counter {
+  pointer-events: auto;
+  cursor: pointer;
+  /* Bigger tap area; the text stays in place. */
+  padding: 0.8rem;
+  margin: -0.8rem;
+}
+#overlay .seek-bar {
+  --seek-h: 1.6rem;
+  position: absolute;
+  left: var(--foot-x);
+  /* seek-bar.mjs sets --seek-right to the counter's left edge, padding included. */
+  right: calc(var(--seek-right, 4rem) + 0.2rem);
+  /* Center on the counter's line box. */
+  bottom: calc(var(--foot-y) + var(--foot-size) / 2 - var(--seek-h) / 2);
+  height: var(--seek-h);
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+#glide[data-seek-open] #overlay .seek-bar {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+#overlay .seek-bar:focus { outline: none; }
+#overlay .seek-bar::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--fg) calc(var(--seek-progress, 0) * 100%), var(--border) 0);
+}
+#overlay .seek-bar::-moz-range-track { height: 2px; background: var(--border); }
+#overlay .seek-bar::-moz-range-progress { height: 2px; background: var(--fg); }
+#overlay .seek-bar::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: calc(1px - 0.35rem);
+  border-radius: 50%;
+  background: var(--fg);
+}
+#overlay .seek-bar::-moz-range-thumb {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fg);
+}
+/* Embed mode (?embed): the counter sits in glide's control bar, not the footer. */
+#glide.embed #overlay .embed-bar .counter {
+  padding: 0 0.3rem;
+  margin: 0;
+  font-size: 0.7rem;
+  transition: color 0.5s;
+}
+/* Fade the bar's colors when the theme switches between light and dark. */
+#glide.embed #overlay .embed-bar {
+  transition: opacity 0.2s, background-color 0.5s, color 0.5s;
+}
+/* Touch screens: rem is tiny in a small iframe, so keep the controls big enough to tap. */
+#glide.embed { --embed-btn: 1.6rem; }
+@media (pointer: coarse) {
+  #glide.embed { --embed-btn: max(1.6rem, 28px); }
+  #glide.embed #overlay .embed-bar button,
+  #glide.embed #overlay .embed-bar a {
+    min-width: var(--embed-btn);
+    height: var(--embed-btn);
+    font-size: max(0.9rem, 15px);
+  }
+  #glide.embed #overlay .embed-bar .counter { font-size: max(0.7rem, 11px); }
+}
+#glide.embed #overlay .seek-bar {
+  /* Center on the control bar: its bottom + padding + half a button. */
+  bottom: calc(0.5rem + 0.1rem + var(--embed-btn) / 2 - var(--seek-h) / 2);
+}
+#glide[data-seek-open] #overlay .section-label {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Persistent background surface: noise and section shaders share this canvas. */
+#bg-noise {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.glide-print #bg-noise { display: none; }
+
+/* Ending background stays outside the slide transition; the frame stays visible. */
+.ending-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #010203;
+}
+.ending-layer { position: fixed; inset: 0; z-index: -1; background: #010203; pointer-events: none; }
+#glide[data-background-layer] .ending-cover { background: transparent; }
+#glide[data-background-layer] .ending-cover .ending-credit { visibility: hidden; }
+.ending-cover .ending-message { display: none; }
+.ending-layer .ending-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  padding: 2rem 10%;
+  text-align: center;
+  color: #fff;
+}
+/* Break only at <wbr>, between phrases. */
+.ending-message h1 { word-break: keep-all; }
+.ending-message h3 {
+  font: 300 1.5rem/1.15 "Noto Sans JP", sans-serif;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6em;
+}
+.ending-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ending-credit {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+  pointer-events: none;
+}
+.ending-credit a { display: block; }
+.ending-credit img {
+  display: block;
+  width: clamp(90px, 10vw, 142px);
+  height: auto;
+  filter: drop-shadow(0 0 24px #b2e9ef14);
+}
+.ending-credit p {
+  margin: 0;
+  font-size: clamp(16px, 2vw, 23px);
+  font-weight: 300;
+  letter-spacing: .1em;
+  color: #a7bbc4;
+}
+#glide[data-ending-active] #bg-noise { visibility: hidden; }
+.glide-print .ending-layer { display: none; }
+.glide-print .ending-canvas { display: none; }
+.glide-print .ending-credit { opacity: 1 !important; transform: none !important; }
+@media print {
+  .ending-layer { display: none; }
+  .ending-canvas { display: none; }
+  .ending-credit { opacity: 1 !important; transform: none !important; }
+}
+
+/* Images and videos sit centered on their own line. */
+.slide img,
+.slide video {
+  display: block;
+  margin-inline: auto;
+}
+
+/* VFX-JS logo: print a captured frame instead of the WebGL effect. The frame
+   includes the light streaks, so it is scaled past the logo box. */
+.slide img.vfx-logo-print { display: none; transform: scale(1.238); }
+.glide-print .slide img.vfx-logo { display: none; }
+.glide-print .slide img.vfx-logo-print { display: block; }
+@media print {
+  .slide img.vfx-logo { display: none; }
+  .slide img.vfx-logo-print { display: block; }
+}
+
+/* Slides with a lone image: the image takes the height left after text, so the slide never scrolls. */
+.slide.layout-normal:has(> p > img:only-child) {
+  display: flex;
+  flex-direction: column;
+}
+.slide.layout-normal > p:has(> img:only-child) {
+  flex: 1 1 0;
+  min-height: 0;
+}
+.slide.layout-normal > p > img:only-child {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Source line right under an image: small, italic, gray. */
+.slide > p:has(> img:only-child) + p {
+  font-size: 0.7em;
+  font-style: italic;
+  color: var(--muted);
+}
+.slide > p:has(> img:only-child) + p a { color: inherit; }
+
+/* Color matching functions beside the chromaticity diagram. */
+.slide.layout-normal:has(> .color-diagrams) {
+  display: flex;
+  flex-direction: column;
+}
+.slide .color-diagrams {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1rem;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.slide .color-diagrams img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  object-fit: contain;
+}
+.slide .color-diagrams + p {
+  font-size: 0.7em;
+  font-style: italic;
+  color: var(--muted);
+}
+.slide .color-diagrams + p a { color: inherit; }
+
+/* Keep the luminance figure compact instead of filling the remaining height. */
+.slide:has(> .luminance-diagram) h2 { margin-bottom: .35em; }
+.slide .luminance-diagram {
+  width: 95%;
+  margin: calc(.15rem + 2vh) auto calc(.3rem + 2vh);
+}
+.slide .luminance-diagram img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+/* Keep the Hindi overlays aligned regardless of the explanation's length. */
+.slide .hindi-diagram,
+.slide .bayt-diagram {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 8rem;
+  margin: .3rem 0;
+}
+.slide .hindi-diagram img,
+.slide .bayt-diagram img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* Print fallback. The background controller supplies per-slide still images. */
+.glide-print .slide {
+  background:
+    linear-gradient(-45deg, transparent 49%, var(--stripe) 50%, transparent 51%) 0 0 / 10px 10px,
+    #000;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+/* Mobile (portrait / narrow): glide sizes text by min(2.2vw, 3.9vh), which is tiny on phones. */
+.glide-print .slide.theme-light,
+.glide-print .slide.theme-light:not(:has(.title-cover)) {
+  background:
+    linear-gradient(-45deg, transparent 49%, var(--stripe) 50%, transparent 51%) 0 0 / 10px 10px,
+    var(--bg);
+}
+
+@media screen and (max-width: 640px), screen and (orientation: portrait) and (max-width: 900px) {
+  /* Embed (?embed) keeps the 16:9 desktop layout on phones. */
+  :root:not(:has(#glide.embed)) { font-size: min(4.8vw, 2.4vh); }
+  /* :where keeps each rule's own specificity. */
+  :where(:root:not(:has(#glide.embed))) {
+    [class*="theme-"] { --frame: 4px; --foot-x: calc(var(--frame) + 1rem); --foot-size: 0.6rem; }
+
+    .slide.layout-normal { padding: 2.6rem 1.2rem 2.4rem; }
+    .slide.layout-center { padding: 2rem 1.2rem; }
+    .ending-layer .ending-message { padding: 2rem 1.2rem; }
+    .slide.layout-two-column { grid-template-columns: 1fr; gap: 1rem; padding: 2.6rem 1.2rem 2.4rem; }
+
+    .slide h1 { font-size: 1.8rem; }
+    .slide.layout-center h1 { font-size: 2.1rem; }
+    .slide h2 { font-size: 1.4rem; }
+
+    .slide pre code.hljs { font-size: calc(0.6rem * var(--code-scale, 1)); }
+    .slide img, .slide video { max-height: 45vh; }
+    /* Don't stretch a lone image to the leftover height: on a tall screen the
+       contained picture floats in a big empty box. */
+    .slide.layout-normal > p:has(> img:only-child) { flex: none; }
+    .slide.layout-normal > p > img:only-child { height: auto; max-height: 45vh; }
+    .slide .color-diagrams { flex: none; align-items: center; }
+    .slide .color-diagrams img { height: auto; }
+    /* Stacked columns: rows hug their content instead of stretching the first one. */
+    .slide.layout-two-column { grid-template-rows: none; align-content: start; }
+    /* Tighter list indents; nested lists also pull their dash in. */
+    .slide ul { padding-left: 1em; }
+    .slide li > ul { padding-left: 0.6em; }
+    .slide li li::before { left: -0.75em; width: 0.4em; }
+    /* Image | text: give the text more room so phrases fit on one line. */
+    .slide.layout-two-column:has(.cols-2-3) { grid-template-columns: 1fr 2fr; }
+    /* Image | text: let the box hug the picture (beats the inline height). */
+    .slide.layout-two-column:has(.cols-2-3) img { height: auto !important; }
+    .slide table { display: block; overflow-x: auto; }
+    /* Wide diagram: use the full width (beats the inline size). */
+    .slide img.product-expansion { width: 100% !important; height: auto !important; margin: 1.6rem 0 0.8rem; }
+    .slide img.invideo-logo { width: 80%; }
+  }
+}
+
+/* Compact RGB diagram between the color explanation and its history list. */
+.slide .hex-color-diagram { margin: .6em auto; width: min(100%, 28rem); }
+.slide .hex-color-diagram img { width: 100%; height: auto; max-height: none; }
+
+/* Native PQ images stay as <img>, outside SVG/canvas, to retain HDR output. */
+.slide .hdr-comparison { display:grid; grid-template-columns:1fr 1fr; gap:.15rem 1rem; width:75%; margin:.15rem auto .45rem; }
+.slide:has(.hdr-comparison) > h2 { margin-bottom:.2rem; }
+.slide .hdr-column { min-width:0; }
+.slide .hdr-label { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:.3rem; font-size:1rem; }
+.slide .hdr-photo { display:block; width:100%; height:auto; aspect-ratio:12/5; object-fit:contain; max-height:none; border-radius:2px; }
+.slide .hdr-histogram { display:block; width:100%; height:auto; max-height:none; margin-top:.15rem; }
+.slide .hdr-native { display:none; }
+.slide:has(.hdr-comparison) > ul { margin-top:.25rem; }
+.slide:has(.hdr-comparison) li { line-height:1.35; }
+.slide:has(.hdr-comparison) li + li { margin-top:.15em; }
+@media (dynamic-range:high) {
+  .slide .hdr-native { display:block; }
+  .slide .hdr-tonemapped { display:none; }
+}
+@media print {
+  .slide .hdr-native { display:none; }
+  .slide img.hdr-tonemapped { display:block; }
+}

@@ -1,0 +1,37 @@
+{
+  "generator": "Built-in image_gen",
+  "layout_reference": "https://www.eizo.co.jp/eizolibrary/color_management/hdr/index.html",
+  "photos": [
+    {
+      "id": "night-sky",
+      "prompt": "Use case: photorealistic-natural. Asset type: one photographic thumbnail for a Japanese educational luminance chart. Primary request: A dark, moonless rural night sky, a sparse scattering of small realistic stars above a low silhouette of distant trees. No Milky Way spectacle. Sky occupies 85 percent. Very dark navy and black, restrained realistic exposure. Landscape 3:2 composition. Editorial photography with realistic material and light. A single scene filling the entire image, no collage, no text, no numbers, no labels, no borders, no watermark. Each photo is illustrational, not a calibrated luminance measurement.",
+      "generated_path": "/Users/amagi/.codex/generated_images/01a2440c-8d41-7da3-8db3-7034d5fa19e3/exec-0e22840f-15b9-4440-93fd-a51fcff1e16b.png"
+    },
+    {
+      "id": "moonlit-ground",
+      "prompt": "Use case: photorealistic-natural. Asset type: one photographic thumbnail for a Japanese educational luminance chart. Primary request: A quiet rural gravel path and pale grass softly illuminated by moonlight at night, ground occupies 80 percent of the frame, distant dark trees above. No visible moon or lamps. Dim cool gray ground, natural subdued nighttime exposure. Landscape 3:2 composition. Editorial photography with realistic material and light. A single scene filling the entire image, no collage, no text, no numbers, no labels, no borders, no watermark. Each photo is illustrational, not a calibrated luminance measurement.",
+      "generated_path": "/Users/amagi/.codex/generated_images/01a2440c-8d41-7da3-8db3-7034d5fa19e3/exec-a1c4aff3-6892-4ede-931b-8657906529e4.png"
+    },
+    {
+      "id": "indoor-paper",
+      "prompt": "Use case: photorealistic-natural. Asset type: one photographic thumbnail for a Japanese educational luminance chart. Primary request: A single blank matte white sheet of paper on a simple wooden desk in an ordinary softly lit room. Paper occupies 65 percent of the frame, realistic indoor ambient lighting, no direct sunlight. No writing or objects covering the sheet. Landscape 3:2 composition. Editorial photography with realistic material and light. A single scene filling the entire image, no collage, no text, no numbers, no labels, no borders, no watermark. Each photo is illustrational, not a calibrated luminance measurement.",
+      "generated_path": "/Users/amagi/.codex/generated_images/01a2440c-8d41-7da3-8db3-7034d5fa19e3/exec-dc365858-b0b7-4dc2-b7c6-4bb01e95416d.png"
+    },
+    {
+      "id": "bright-cloud",
+      "prompt": "Use case: photorealistic-natural. Asset type: one photographic thumbnail for a Japanese educational luminance chart. Primary request: Large bright white sunlit cumulus clouds against a clear blue daytime sky. Detailed brilliant cloud surface occupies 75 percent of the frame. No sun disk visible, no ground. Landscape 3:2 composition. Editorial photography with realistic material and light. A single scene filling the entire image, no collage, no text, no numbers, no labels, no borders, no watermark. Each photo is illustrational, not a calibrated luminance measurement.",
+      "generated_path": "/Users/amagi/.codex/generated_images/01a2440c-8d41-7da3-8db3-7034d5fa19e3/exec-b69b8f7f-72b7-4e82-a18c-244a8fa0b964.png"
+    },
+    {
+      "id": "sun",
+      "prompt": "Use case: photorealistic-natural. Asset type: one photographic thumbnail for a Japanese educational luminance chart. Primary request: The brilliant white disk of the sun in a clear blue sky, sun centered, tiny natural halo, sparse thin wisps of cloud far from the disk. Realistic daylight photograph, no sunset colors, no stylized rays, no astronomical solar textures. Landscape 3:2 composition. Editorial photography with realistic material and light. A single scene filling the entire image, no collage, no text, no numbers, no labels, no borders, no watermark. Each photo is illustrational, not a calibrated luminance measurement.",
+      "generated_path": "/Users/amagi/.codex/generated_images/01a2440c-8d41-7da3-8db3-7034d5fa19e3/exec-db29e47b-3bfd-4c89-b0f6-375c755d1364.png"
+    }
+  ],
+  "values_note": "Illustrative orders of magnitude, not measurements of generated images. Night sky ~1e-4 (NPS pristine sky 172 microcd/m²); moonlit ground ~1e-2 (Lambertian example: 0.1 lux × 0.3 / π); indoor paper ~1e2 (500 lux × 0.8 / π); bright clouds ~1e4; solar disk ~1e9 (NPS 1.6e9).",
+  "sources": [
+    "https://www.nps.gov/subjects/nightskies/NSQmetrics.html",
+    "https://home.nps.gov/subjects/nightskies/how-light-works.htm",
+    "https://sid.onlinelibrary.wiley.com/doi/full/10.1002/j.2637-496X.1993.tb06245.x"
+  ]
+}
