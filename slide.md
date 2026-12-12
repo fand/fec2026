@@ -1,4 +1,5 @@
 ---
+template: ./template.html
 title: 拡大するフロントエンド Extend the Frontend
 css: ./styles/a1-docs.css
 transition: fade
