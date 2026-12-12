@@ -38,9 +38,7 @@ jobs:
         run: pnpm install --frozen-lockfile && pnpm run build
 
       - name: Build slides
-        run: |
-          node scripts/prepare-glide.mjs .glide/dist/cli.js
-          node .glide/dist/cli.js build -o out slide.md
+        run: node .glide/dist/cli.js build -o out slide.md
 
       - uses: actions/upload-pages-artifact@v3
         with:

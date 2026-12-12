@@ -1085,7 +1085,7 @@ export default function titleGlass(deck) {
       mount(copy.querySelector("canvas.title-backdrop"));
     }, { timeout: 3000 });
   }
-  // Tell the print shell (loader-bootstrap.html) that `glide pdf` may print:
+  // Tell the print shell (template.html) that `glide pdf` may print:
   // every print title has finished its async capture.
   function signalPrintReady() {
     const root = document.documentElement;
