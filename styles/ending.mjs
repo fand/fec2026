@@ -11,8 +11,7 @@ export default function ending(deck) {
   let active, cleanup;
 
   function mount() {
-    const slide = [...deck.el.querySelectorAll('.slide')].find(s =>
-      !s.closest('[data-glide-clone]') && Number(s.dataset.index) === deck.current);
+    const slide = deck.currentSlide;
     if (slide === active) return;
     cleanup?.();
     const cover = slide?.querySelector('.ending-cover');

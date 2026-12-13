@@ -8,11 +8,6 @@ export function sectionFadeFrame(progress) {
   const x = Math.max(0, Math.min(1, next ? progress * 2 - 1 : 1 - progress * 2));
   return { next, opacity: x * x * (3 - 2 * x) };
 }
-let connect;
-export function connectBackgroundTransition(callback) {
-  connect = callback;
-  return () => { if (connect === callback) connect = null; };
-}
 const FADE = `#version 300 es
 precision highp float;
 in vec2 uv;
@@ -28,16 +23,10 @@ void main() {
 export class SectionFade {
   name = 'section_fade';
   ease = 'linear';
-  start() { this.connected = false; this.background = null; }
   render(ctx) {
     if (ctx.holding) { ctx.blit(ctx.from); return; }
-    // Glide calls start before mounting the destination. Connect after mount.
-    if (!this.connected) { this.background = connect?.(); this.connected = true; }
-    this.background?.(ctx.progress.x);
     ctx.draw({ frag: FADE, uniforms: { previous: ctx.from, next: ctx.src, progress: ctx.progress.t } });
   }
-  end() { this.background?.(1); this.background = null; }
-  dispose() { this.end(); }
 }
 // Both slides travel in the same fixed noise direction throughout the crossfade.
 export const COLOR_REVEAL = { strength: 1, dispersion: .8 };
@@ -58,11 +47,6 @@ export class ColorReveal extends SectionFade {
   name = 'color_reveal';
   render(ctx) {
     if (ctx.holding) { ctx.blit(ctx.from); return; }
-    if (!this.connected) {
-      this.background = connect?.(p => colorRevealFrame(p, ctx.reverse));
-      this.connected = true;
-    }
-    this.background?.(ctx.progress.x);
     const timing = colorTimingFrame(ctx.progress.x, ctx.reverse);
     ctx.draw({ frag: fluidCrossfade, uniforms: {
       previous: ctx.from, next: ctx.src, previousBrightness: 1, nextBrightness: 1, clampEdges: false, reverse: ctx.reverse, outgoingOnly: false,
@@ -153,11 +137,6 @@ void main(){ outColor=texture(previous,uv)*outgoing+texture(next,uv)*incoming; }
 class ChapterReveal extends SectionFade {
   render(ctx) {
     if (ctx.holding) { ctx.blit(ctx.from); return; }
-    if (!this.connected) {
-      this.background = connect?.(sectionFadeFrame, this.name);
-      this.connected = true;
-    }
-    this.background?.(ctx.progress.x);
     const frame = chapterMotionFrame(this.name, ctx.progress.x);
     if (this.name === 'section3_entry') {
       ctx.draw({ frag: fluidCrossfade, uniforms: {
