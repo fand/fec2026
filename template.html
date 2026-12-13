@@ -40,18 +40,6 @@
         mask.append(status);
         document.body.append(mask);
         mask.showPopover();
-      } else {
-        // `glide pdf` prints once data-glide-ready is "1", which waits only for fonts
-        // and images. Hold it until title-glass.mjs (loaded later) finishes the title.
-        const root = document.documentElement;
-        let glideReady = false;
-        new MutationObserver(() => {
-          if (root.dataset.glideReady === '1') glideReady = true;
-          if (!glideReady) return;
-          const wait = document.querySelector('#glide-print .title-cover') && root.dataset.titlePrintReady !== '1';
-          if (wait) delete root.dataset.glideReady;
-          else if (root.dataset.glideReady !== '1') root.dataset.glideReady = '1';
-        }).observe(root, { attributes: true, attributeFilter: ['data-glide-ready', 'data-title-print-ready'] });
       }
     </script>
     <div id="glide-root"></div>

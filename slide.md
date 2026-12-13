@@ -22,12 +22,12 @@ scripts:
   - ./styles/section-backgrounds.mjs
   - ./styles/section-label.mjs
   - ./styles/seek-bar.mjs
+  - ./styles/settled.mjs
   - ./styles/title-glass.mjs
   - ./styles/vfx-logo.mjs
   - ./styles/ending/timeline.mjs
   - ./styles/ending/renderer.mjs
   - ./styles/ending.mjs
-  - ./styles/loader-ready.mjs
 ---
 <!-- layout: center -->
 <!-- theme: light -->

@@ -58,8 +58,8 @@
    dvh follows the visible area, like the fixed frame and footer. */
 body #stage { height: 100dvh; }
 
-/* CSS fallback until the script's opaque top-layer popover is mounted. */
-body:has(#glide:not([data-slide-ready]))::before {
+/* CSS fallback until the template's opaque top-layer popover is mounted. */
+body:has(#glide:not([data-ready]))::before {
   content: "";
   position: fixed;
   inset: 0;
@@ -68,7 +68,7 @@ body:has(#glide:not([data-slide-ready]))::before {
   cursor: wait;
 }
 @media print {
-  body:has(#glide:not([data-slide-ready]))::before { display: none; }
+  body:has(#glide:not([data-ready]))::before { display: none; }
 }
 
 .slide {
