@@ -67,18 +67,19 @@ export default function seekBar(deck) {
     e.preventDefault();
     close();
   };
-  const onChange = e => sync(e.detail.to);
+  const onChange = e => sync(e.to);
 
   counter.addEventListener('click', onCounterClick);
   bar.addEventListener('input', onInput);
   bar.addEventListener('keydown', onKey);
   window.addEventListener('click', onOutsideClick, true);
-  root.addEventListener('glide:change', onChange);
+  // Move with the transition, and on a cut.
+  const offs = [deck.on('transition', onChange), deck.on('change', onChange)];
   return () => {
     counter.removeEventListener('click', onCounterClick);
     counter.removeAttribute('data-glide-interactive');
     window.removeEventListener('click', onOutsideClick, true);
-    root.removeEventListener('glide:change', onChange);
+    offs.forEach(off => off());
     root.removeAttribute('data-seek-open');
     bar.remove();
   };

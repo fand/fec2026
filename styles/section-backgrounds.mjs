@@ -2,7 +2,7 @@ import { createNoiseRenderer, NOISE_PARAMS, readBackgroundColor } from './bg-noi
 import { throttle } from './loader.mjs';
 import { createBackgroundRenderer } from './section-backgrounds/renderer.mjs';
 import { SCENE_PRESETS, settingsFor, vignetteFor } from './section-backgrounds/presets.mjs';
-import { registerSectionTransitions, connectBackgroundTransition, sectionFadeFrame, chapterMotionFor, chapterMotionFrame, applyChapterDurations } from './section-transitions.mjs';
+import { registerSectionTransitions, sectionFadeFrame, colorRevealFrame, chapterMotionFor, chapterMotionFrame, applyChapterDurations } from './section-transitions.mjs';
 
 const liveBackgrounds = new WeakMap();
 export function endingStateFor(deck) { return liveBackgrounds.get(deck)?.(); }
@@ -19,15 +19,6 @@ export function resolveBackgrounds(slides) {
     }
     return selected;
   });
-}
-
-// Match Glide: forward uses the destination, backward uses the departing slide.
-export function resolveTransitionDuration(slides, from, to) {
-  const leaving = slides[from], entering = slides[to];
-  if (!leaving || !entering) return 0;
-  const back = to < from;
-  const transition = back ? (leaving.transitionBack ?? leaving.transition) : entering.transition;
-  return transition?.name === 'none' ? 0 : (back ? leaving.durationBack : entering.duration);
 }
 
 const backgroundScale = () => Math.min(1, 1600 / innerWidth, 1000 / innerHeight);
@@ -106,11 +97,10 @@ export default function sectionBackgrounds(deck) {
     noise = createNoiseRenderer(canvas);
     deck.el.dataset.backgroundLayer = 'shared';
   }
-  function select(config, immediate = false) {
+  function select(config, immediate = false, duration = 0) {
     ensureCanvas();
     if (!canvas) return;
     const fromIndex = Number(canvas.dataset.slideIndex);
-    const duration = resolveTransitionDuration(deck.slides, fromIndex, deck.current);
     const hadCurrent = !!current;
     if (!current || immediate || reduced.matches) {
       if (fade?.motion) finishMotion();
@@ -142,15 +132,19 @@ export default function sectionBackgrounds(deck) {
     if (!hadCurrent || immediate || reduced.matches) paint(0);
     start();
   }
-  function mountAll() {
+  function mountAll(duration = 0) {
     if (disposed) return;
     document.querySelectorAll('#glide-print .slide').forEach(mountPrint);
     if (deck.print) return;
-    const slide = [...deck.el.querySelectorAll('.slide')].find(s => !s.closest('[data-glide-clone]') && Number(s.dataset.index) === deck.current);
+    const slide = deck.currentSlide;
     if (!slide) return;
     const config = configOf(slide);
     slide.dataset.backgroundScene = config.scene;
-    select(config);
+    select(config, false, duration);
+  }
+  // The slide's CSS reads the scene, so set it before glide captures the slide.
+  function tag(event) {
+    if (!disposed && !deck.print && event.target.matches?.('.slide')) event.target.dataset.backgroundScene = configOf(event.target).scene;
   }
   function finishMotion() {
     releasePrevious();
@@ -321,33 +315,29 @@ export default function sectionBackgrounds(deck) {
     start();
   }
   function start() { if (!raf && !disposed && canvas && !reduced.matches) raf = requestAnimationFrame(frame); }
-  // The section transition supplies its actual progress, including reverse/cancel.
-  const disconnect = connectBackgroundTransition((frame = sectionFadeFrame, motion) => {
+  // The background starts with the slide transition and runs on its own clock.
+  function onTransition({ duration, name, reverse }) {
+    const before = fade;
+    mountAll(duration);
     const active = fade;
-    if (!active) return;
-    active.controlled = true;
-    if (active.motion === motion && motion) {
-      return progress => { if (fade === active) active.progress = progress; };
-    }
-    if (frame(0).mix !== undefined) {
-      releasePrevious();
-      previousLive = { renderer: current.scene === 'noise' ? null : renderer, theme: displayedTheme ?? themeOf(current) };
-      if (current.scene === 'noise') renderer?.dispose({ loseContext: false });
-      renderer = createBackgroundRenderer(canvas, settingsFor(active.to.scene === 'noise' ? 'graphics' : active.to.scene));
-      applied = null;
-      const brightness = current.scene === 'noise' ? NOISE_PARAMS.darkIntensityScale + (1 - NOISE_PARAMS.darkIntensityScale) * previousLive.theme.light : 1;
-      renderer.beginTransition(brightness);
-    }
-    active.frame = frame;
-    return progress => {
-      if (fade !== active) return;
-      // Only update state here; the background RAF renders it once per frame.
-      // This includes progress=1 from end/cancel, so cleanup runs on the next RAF.
-      active.progress = progress;
-    };
-  });
+    if (!active || active === before || name !== 'color_reveal') return;
+    releasePrevious();
+    previousLive = { renderer: current.scene === 'noise' ? null : renderer, theme: displayedTheme ?? themeOf(current) };
+    if (current.scene === 'noise') renderer?.dispose({ loseContext: false });
+    renderer = createBackgroundRenderer(canvas, settingsFor(active.to.scene === 'noise' ? 'graphics' : active.to.scene));
+    applied = null;
+    const brightness = current.scene === 'noise' ? NOISE_PARAMS.darkIntensityScale + (1 - NOISE_PARAMS.darkIntensityScale) * previousLive.theme.light : 1;
+    renderer.beginTransition(brightness);
+    active.frame = p => colorRevealFrame(p, reverse);
+  }
+  // A cut, or the end of the transition (also a cut short one): the background ends there too.
+  function onChange() {
+    if (canvas?.dataset.slideIndex !== String(deck.current)) mountAll();
+    else if (fade) { fade.controlled = true; fade.progress = 1; }
+  }
+  const offs = [deck.on('transition', onTransition), deck.on('change', onChange)];
   const refresh = () => { mountAll(); last = performance.now(); start(); };
-  deck.el.addEventListener('glide:mount', mountAll, { signal: abort.signal });
+  deck.el.addEventListener('glide:mount', tag, { signal: abort.signal });
   document.addEventListener('load', event => {
     if (event.target.matches?.('link[rel="stylesheet"]')) refresh();
   }, { capture: true, signal: abort.signal });
@@ -361,7 +351,7 @@ export default function sectionBackgrounds(deck) {
   }, { signal: abort.signal });
   mountAll();
   return () => {
-    disposed = true; abort.abort(); disconnect(); cancelAnimationFrame(raf);
+    disposed = true; abort.abort(); offs.forEach(off => off()); cancelAnimationFrame(raf);
     liveBackgrounds.delete(deck);
     releasePrevious();
     noise?.dispose(); renderer?.dispose();
