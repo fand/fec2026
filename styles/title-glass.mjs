@@ -1,5 +1,6 @@
 import { createNoiseRenderer, NOISE_PARAMS, readBackgroundColor } from './bg-noise.mjs';
-import { beginPreparation, lowPower, throttle } from './loader.mjs';
+import { lowPower, throttle } from './loader.mjs';
+import { titleSettled } from './settled.mjs';
 
 /*
  * Adapted from VFX-JS docs/src/spheres-bg.ts: analytic boundary tracing,
@@ -889,7 +890,7 @@ export default function titleGlass(deck) {
     let raf = 0, lastSeconds = 0;
     let retained = false;
     const lifetime = new AbortController();
-    let disposed = false, captureFrame = 0, captureController, finishPreparation;
+    let disposed = false, captureFrame = 0, captureController;
     const cover = canvas.closest(".title-cover");
     const heading = cover.querySelector(".title-heading");
     const section = canvas.closest(".slide");
@@ -914,13 +915,9 @@ export default function titleGlass(deck) {
       cover.dataset.titleReady = 'pending';
       captureController?.abort();
       cancelAnimationFrame(captureFrame);
-      finishPreparation?.();
-      // The stage is never on screen, so the loader must not wait for it.
-      const prepared = staged ? () => {} : beginPreparation(deck);
-      finishPreparation = prepared;
       captureFrame = requestAnimationFrame(async () => {
         // Not laid out yet: the ResizeObserver asks again once it has a size.
-        if (!canvas.clientWidth || !canvas.clientHeight) { prepared(); return; }
+        if (!canvas.clientWidth || !canvas.clientHeight) return;
         const controller = new AbortController();
         captureController = controller;
         try {
@@ -945,8 +942,6 @@ export default function titleGlass(deck) {
             cover.dataset.titleReady = 'fallback';
             console.warn("Title capture:", error);
           }
-        } finally {
-          prepared();
         }
       });
     }
@@ -1019,7 +1014,6 @@ export default function titleGlass(deck) {
       lifetime.abort();
       captureController?.abort();
       cancelAnimationFrame(captureFrame);
-      finishPreparation?.();
       mutations.disconnect();
       document.fonts.removeEventListener("loadingdone", requestTitle);
       cover.removeAttribute("data-title-captured");
@@ -1085,21 +1079,6 @@ export default function titleGlass(deck) {
       mount(copy.querySelector("canvas.title-backdrop"));
     }, { timeout: 3000 });
   }
-  // Tell the print shell (template.html) that `glide pdf` may print:
-  // every print title has finished its async capture.
-  function signalPrintReady() {
-    const root = document.documentElement;
-    const sync = () => {
-      const done = [...document.querySelectorAll("#glide-print .title-cover")].every(cover =>
-        cover.dataset.titleReady === "ready" || cover.dataset.titleReady === "fallback");
-      if (done && root.dataset.titlePrintReady !== "1") root.dataset.titlePrintReady = "1";
-      else if (!done && root.dataset.titlePrintReady !== undefined) delete root.dataset.titlePrintReady;
-    };
-    const observer = new MutationObserver(sync);
-    observer.observe(root, { subtree: true, attributes: true, attributeFilter: ["data-title-ready"] });
-    sync();
-    return observer;
-  }
   function printTitles() {
     if (deck.print) return;
     document.querySelectorAll("#glide-print .title-cover canvas.title-backdrop").forEach(canvas => {
@@ -1158,9 +1137,7 @@ export default function titleGlass(deck) {
   window.addEventListener("afterprint", clearPrint);
   mountAll();
   scheduleStage();
-  const printReady = deck.print ? signalPrintReady() : null;
-  return () => {
-    printReady?.disconnect();
+  const cleanup = () => {
     deck.el.removeEventListener("glide:mount", mountAll);
     window.removeEventListener("beforeprint", printTitles);
     window.removeEventListener("afterprint", clearPrint);
@@ -1169,4 +1146,6 @@ export default function titleGlass(deck) {
     stage?.remove();
     stage = still = null;
   };
+  // `glide pdf` prints once deck.ready resolves, which waits for this promise.
+  return deck.print ? titleSettled(deck.el).then(() => cleanup) : cleanup;
 }
