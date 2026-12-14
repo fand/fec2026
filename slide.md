@@ -21,7 +21,6 @@ scripts:
   - ./styles/section-transitions.mjs
   - ./styles/section-backgrounds.mjs
   - ./styles/section-label.mjs
-  - ./styles/seek-bar.mjs
   - ./styles/settled.mjs
   - ./styles/title-glass.mjs
   - ./styles/vfx-logo.mjs
