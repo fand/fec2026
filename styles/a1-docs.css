@@ -395,59 +395,8 @@ body:has(#glide:not([data-ready]))::before {
 }
 #overlay .counter { right: var(--foot-x); }
 
-/* Seek bar (seek-bar.mjs): tap the counter to show it in the footer, left of the counter. */
-#overlay .counter {
-  pointer-events: auto;
-  cursor: pointer;
-  /* Bigger tap area; the text stays in place. */
-  padding: 0.8rem;
-  margin: -0.8rem;
-}
-#overlay .seek-bar {
-  --seek-h: 1.6rem;
-  position: absolute;
-  left: var(--foot-x);
-  /* seek-bar.mjs sets --seek-right to the counter's left edge, padding included. */
-  right: calc(var(--seek-right, 4rem) + 0.2rem);
-  /* Center on the counter's line box. */
-  bottom: calc(var(--foot-y) + var(--foot-size) / 2 - var(--seek-h) / 2);
-  height: var(--seek-h);
-  margin: 0;
-  appearance: none;
-  background: none;
-  cursor: pointer;
-  pointer-events: auto;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
-}
-#glide[data-seek-open] #overlay .seek-bar {
-  visibility: visible;
-  opacity: 1;
-  transition: opacity 0.2s ease;
-}
-#overlay .seek-bar:focus { outline: none; }
-#overlay .seek-bar::-webkit-slider-runnable-track {
-  height: 2px;
-  background: linear-gradient(to right, var(--fg) calc(var(--seek-progress, 0) * 100%), var(--border) 0);
-}
-#overlay .seek-bar::-moz-range-track { height: 2px; background: var(--border); }
-#overlay .seek-bar::-moz-range-progress { height: 2px; background: var(--fg); }
-#overlay .seek-bar::-webkit-slider-thumb {
-  appearance: none;
-  width: 0.7rem;
-  height: 0.7rem;
-  margin-top: calc(1px - 0.35rem);
-  border-radius: 50%;
-  background: var(--fg);
-}
-#overlay .seek-bar::-moz-range-thumb {
-  width: 0.7rem;
-  height: 0.7rem;
-  border: 0;
-  border-radius: 50%;
-  background: var(--fg);
-}
+/* Seek bar (glide's, opened from the counter): same left edge as the section label. */
+.seek-bar { left: var(--foot-x); }
 /* Embed mode (?embed): the counter sits in glide's control bar, not the footer. */
 #glide.embed #overlay .embed-bar .counter {
   padding: 0 0.3rem;
@@ -471,14 +420,8 @@ body:has(#glide:not([data-ready]))::before {
   }
   #glide.embed #overlay .embed-bar .counter { font-size: max(0.7rem, 11px); }
 }
-#glide.embed #overlay .seek-bar {
-  /* Center on the control bar: its bottom + padding + half a button. */
-  bottom: calc(0.5rem + 0.1rem + var(--embed-btn) / 2 - var(--seek-h) / 2);
-}
-#glide[data-seek-open] #overlay .section-label {
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
+/* glide hides the label while the seek bar is open; fade it. */
+#glide[data-seek-open] #overlay .section-label { transition: opacity 0.2s ease; }
 
 /* Persistent background surface: noise and section shaders share this canvas. */
 #bg-noise {
