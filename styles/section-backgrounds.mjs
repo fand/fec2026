@@ -143,8 +143,8 @@ export default function sectionBackgrounds(deck) {
     select(config, false, duration);
   }
   // The slide's CSS reads the scene, so set it before glide captures the slide.
-  function tag(event) {
-    if (!disposed && !deck.print && event.target.matches?.('.slide')) event.target.dataset.backgroundScene = configOf(event.target).scene;
+  function tag(slide) {
+    if (!disposed && !deck.print) slide.dataset.backgroundScene = configOf(slide).scene;
   }
   function finishMotion() {
     releasePrevious();
@@ -337,7 +337,7 @@ export default function sectionBackgrounds(deck) {
   }
   const offs = [deck.on('transition', onTransition), deck.on('change', onChange)];
   const refresh = () => { mountAll(); last = performance.now(); start(); };
-  deck.el.addEventListener('glide:mount', tag, { signal: abort.signal });
+  const untag = deck.mount('.slide', tag);
   document.addEventListener('load', event => {
     if (event.target.matches?.('link[rel="stylesheet"]')) refresh();
   }, { capture: true, signal: abort.signal });
@@ -351,7 +351,7 @@ export default function sectionBackgrounds(deck) {
   }, { signal: abort.signal });
   mountAll();
   return () => {
-    disposed = true; abort.abort(); offs.forEach(off => off()); cancelAnimationFrame(raf);
+    disposed = true; abort.abort(); untag(); offs.forEach(off => off()); cancelAnimationFrame(raf);
     liveBackgrounds.delete(deck);
     releasePrevious();
     noise?.dispose(); renderer?.dispose();

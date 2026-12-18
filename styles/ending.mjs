@@ -6,17 +6,10 @@ import { throttle } from './loader.mjs';
 // Keep the flight outside the captured stage, like the live Sec3 background.
 export default function ending(deck) {
   if (deck.print) return;
-  const abort = new AbortController();
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let active, cleanup;
 
-  function mount() {
-    const slide = deck.currentSlide;
-    if (slide === active) return;
-    cleanup?.();
-    const cover = slide?.querySelector('.ending-cover');
-    if (!cover) return;
-    active = slide;
+  // glide runs the returned function when the slide unmounts.
+  function mount(cover) {
     const initial = endingStateFor(deck);
     const params = { ...DEFAULTS, initialVelocity: initial ? initial.speed * 2.6 : undefined };
     const layer = document.createElement('div');
@@ -72,7 +65,7 @@ export default function ending(deck) {
       last = now;
       if (elapsed < duration) raf = requestAnimationFrame(tick);
     }
-    cleanup = () => {
+    let cleanup = () => {
       life.abort(); cancelAnimationFrame(raf);
       renderer?.dispose(); renderer = null;
       layer.remove();
@@ -80,9 +73,8 @@ export default function ending(deck) {
       credit.removeAttribute('aria-hidden');
       delete deck.el.dataset.endingActive;
       deck.el.style.removeProperty('cursor');
-      active = cleanup = null;
+      cleanup = null;
     };
-    slide.addEventListener('glide:unmount', () => cleanup?.(), { signal: life.signal });
     // The layer sits under the stage, so route clicks on the credit link by hand.
     const linkAt = e => {
       if (credit.getAttribute('aria-hidden') === 'true') return null;
@@ -106,7 +98,7 @@ export default function ending(deck) {
     addEventListener('afterprint', () => { last = performance.now(); }, { signal: life.signal });
     addEventListener('resize', () => { if (renderer) draw(); }, { signal: life.signal });
     reduced.addEventListener('change', () => { if (reduced.matches) finish(); }, { signal: life.signal });
-    if (reduced.matches) { finish(); return; }
+    if (reduced.matches) { finish(); return () => cleanup?.(); }
     showCredit(0);
     try {
       renderer = createEndingRenderer(canvas, initial);
@@ -117,9 +109,8 @@ export default function ending(deck) {
       console.warn('Ending animation unavailable; showing final message.', error);
       finish();
     }
+    return () => cleanup?.();
   }
 
-  deck.el.addEventListener('glide:mount', mount, { signal: abort.signal });
-  mount();
-  return () => { abort.abort(); cleanup?.(); };
+  return deck.mount('.ending-cover', cover => mount(cover));
 }
