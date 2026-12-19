@@ -20,6 +20,7 @@ scripts:
   - ./styles/section-backgrounds/renderer.mjs
   - ./styles/section-transitions.mjs
   - ./styles/section-backgrounds.mjs
+  - ./styles/section-label.mjs
   - ./styles/title-glass.mjs
   - ./styles/vfx-logo.mjs
   - ./styles/ending/timeline.mjs
