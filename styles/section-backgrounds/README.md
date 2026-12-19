@@ -29,7 +29,6 @@ Glideとの接続は `../section-backgrounds.mjs`、前景の遷移は `../secti
 Color遷移中はprevの描画状態を保持し、prevとnextを毎フレーム描画する。共通Canvas/contextでprevを描画→GPUコピー→nextを描画→合成。進行通知は状態更新のみで、描画は背景のRAFに集約。背景の分散は無効、文字の分散は有効。
 `dispose({ loseContext: false })` でprevのリソースだけを解放し、共有contextとnextを維持する。
 
-Glide buildは相対importの依存を自動収集しないため、各モジュールをMarkdown frontmatterの `scripts:` に列挙する。
 プレビューの起動方法・パラメータ詳細は `../../prototypes/section-backgrounds/README.md` を参照。
 
 Videoのプレビューは `../../prototypes/video-streaming/`。`SCENE_PRESETS.video` が確定値：Speed .14、Intensity Dark .05 / Light .04、Bundle spacing 22、Rect size 1.60、Size randomness .35、Rect spacing 1.80、Min / Max rects 6 / 12、Glow spread 3.50、Glow falloff 1.00。

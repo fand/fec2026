@@ -11,19 +11,9 @@ meta:
   url: https://amagi.dev/fec2026/
 scripts:
   - ./styles/loader.mjs
-  - ./styles/bg-noise.mjs
-  - ./styles/section-backgrounds/backdrops.mjs
-  - ./styles/section-backgrounds/presets.mjs
-  - ./styles/section-backgrounds/shaders.mjs
-  - ./styles/section-backgrounds/waves.mjs
-  - ./styles/section-backgrounds/stream.mjs
-  - ./styles/section-backgrounds/renderer.mjs
-  - ./styles/section-transitions.mjs
   - ./styles/section-backgrounds.mjs
   - ./styles/title-glass.mjs
   - ./styles/vfx-logo.mjs
-  - ./styles/ending/timeline.mjs
-  - ./styles/ending/renderer.mjs
   - ./styles/ending.mjs
 ---
 <!-- layout: center -->
