@@ -383,11 +383,18 @@ body:has(#glide:not([data-ready]))::before {
 }
 #overlay .section-label {
   left: var(--foot-x);
-  /* Same time as the deck's default `fade`. The rule below flips when the transition starts. */
-  transition: opacity 0.3s ease;
+  /* glide sets `--glide-duration` on #glide right before the new slide goes in
+     (the transition's duration, 0s on a cut) and resets it to 0s at `change`. */
+  --half: calc(var(--glide-duration) / 2);
+  /* In: second half of the transition. */
+  transition: opacity var(--half) ease var(--half);
 }
-/* Section title slides (`layout: center`) already show the name. Live view only; print keeps it. */
-#glide:has(.slide.layout-center) #overlay .section-label { opacity: 0; }
+/* Section title slides (`layout: center`) already show the name. Live view only; print keeps it.
+   Out: first half of the transition. */
+#glide:has(.slide.layout-center) #overlay .section-label {
+  opacity: 0;
+  transition: opacity var(--half) ease 0s;
+}
 #overlay .counter { right: var(--foot-x); }
 
 /* Seek bar (glide's, opened from the counter): same left edge as the section label. */
