@@ -11,22 +11,21 @@ const loadLibs = () => (libs ??= Promise.all([import(CORE), import(EFFECTS)]));
 export default function vfxLogo(deck) {
   // The plain <img> prints fine, and spares phones a heavy glass shader.
   if (deck.print || lowPower) return;
-  const active = new Map();
 
-  async function mount(img) {
-    if (active.has(img)) return;
-    const section = img.closest(".slide");
+  // Sync, so glide gets the cleanup now; the glass loads in the background.
+  function mount(img, section) {
     const entry = { vfx: null, dead: false };
-    active.set(img, entry);
     // For the loader (settled.mjs): "pending" until the glass is drawn.
     img.dataset.vfxReady = "pending";
     const cleanup = () => {
       entry.dead = true;
       entry.vfx?.destroy();
-      active.delete(img);
     };
-    section?.addEventListener("glide:unmount", cleanup, { once: true });
+    load(img, section, entry, cleanup);
+    return cleanup;
+  }
 
+  async function load(img, section, entry, cleanup) {
     try {
       const [{ VFX }, { GlassEffect, LightStreakEffect }] = await loadLibs();
       await img.decode();
@@ -58,17 +57,6 @@ export default function vfxLogo(deck) {
     }
   }
 
-  function mountAll() {
-    document.querySelectorAll("img.vfx-logo").forEach((img) => {
-      if (!img.closest("[data-glide-clone]")) mount(img);
-    });
-  }
-
-  deck.el.addEventListener("glide:mount", mountAll);
-  mountAll();
-  return () => {
-    deck.el.removeEventListener("glide:mount", mountAll);
-    for (const img of [...active.keys()]) active.get(img).vfx?.destroy();
-    active.clear();
-  };
+  // Returns the off function, which also destroys the mounted logos.
+  return deck.mount("img.vfx-logo", (img, { slide }) => mount(img, slide));
 }

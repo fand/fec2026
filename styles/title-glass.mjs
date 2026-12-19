@@ -876,6 +876,7 @@ export default function titleGlass(deck) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const start = performance.now();
   const now = () => (performance.now() - start) / 1000;
+  // Returns the cleanup, for deck.mount. Print copies are cleaned up through `active`.
   function mount(canvas) {
     if (active.has(canvas)) return;
     // Size the canvas from layout only. Before the deck CSS applies, its size
@@ -893,7 +894,6 @@ export default function titleGlass(deck) {
     let disposed = false, captureFrame = 0, captureController;
     const cover = canvas.closest(".title-cover");
     const heading = cover.querySelector(".title-heading");
-    const section = canvas.closest(".slide");
     const isPrint = !!canvas.closest(STILL);
     const staged = !!canvas.closest(PRINT_STAGE);
     const skip = throttle();
@@ -1010,6 +1010,8 @@ export default function titleGlass(deck) {
       };
     }
     function cleanup() {
+      // frame(), clearPrint and glide's unmount can all reach this.
+      if (disposed) return;
       disposed = true;
       lifetime.abort();
       captureController?.abort();
@@ -1023,26 +1025,22 @@ export default function titleGlass(deck) {
       reduced.removeEventListener("change", resume);
       canvas.removeEventListener("webglcontextlost", lost);
       canvas.removeEventListener("webglcontextrestored", restored);
-      section?.removeEventListener("glide:unmount", cleanup);
       if (!retained) render?.dispose();
       active.delete(canvas);
     }
     active.set(canvas, { cleanup, prepareExit });
-    section?.addEventListener("glide:unmount", cleanup, { once: true });
     document.addEventListener("visibilitychange", resume);
     reduced.addEventListener("change", resume);
     canvas.addEventListener("webglcontextlost", lost);
     canvas.addEventListener("webglcontextrestored", restored);
     resume();
     requestTitle();
+    return cleanup;
   }
-  function mountAll() {
-    document.querySelectorAll(".title-cover canvas.title-backdrop").forEach(canvas => {
-      if (canvas.closest("[data-glide-clone]")) return;
-      // In the browser, print clones get the prepared still on beforeprint.
-      if (!deck.print && canvas.closest("#glide-print")) return;
-      mount(canvas);
-    });
+  // Print mode has no mounted slide, so deck.mount never calls us there.
+  // In the browser, print clones get the prepared still on beforeprint.
+  function mountPrint() {
+    document.querySelectorAll("#glide-print .title-cover canvas.title-backdrop").forEach(canvas => mount(canvas));
   }
   // Build the title section from the deck source, so the still exists even
   // when the deck opens on another slide and the title never mounts.
@@ -1132,13 +1130,13 @@ export default function titleGlass(deck) {
       };
     },
   });
-  deck.el.addEventListener("glide:mount", mountAll);
+  const unmount = deck.mount(".title-cover canvas.title-backdrop", canvas => mount(canvas));
   window.addEventListener("beforeprint", printTitles);
   window.addEventListener("afterprint", clearPrint);
-  mountAll();
+  if (deck.print) mountPrint();
   scheduleStage();
   const cleanup = () => {
-    deck.el.removeEventListener("glide:mount", mountAll);
+    unmount();
     window.removeEventListener("beforeprint", printTitles);
     window.removeEventListener("afterprint", clearPrint);
     cancelIdleCallback(stageTimer);
