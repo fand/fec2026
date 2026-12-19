@@ -1,6 +1,5 @@
 import { createNoiseRenderer, NOISE_PARAMS, readBackgroundColor } from './bg-noise.mjs';
 import { lowPower, throttle } from './loader.mjs';
-import { titleSettled } from './settled.mjs';
 
 /*
  * Adapted from VFX-JS docs/src/spheres-bg.ts: analytic boundary tracing,
@@ -883,11 +882,8 @@ export default function titleGlass(deck) {
     // would follow canvas.width, which draw() sets from its size: a resize loop.
     canvas.style.contain = "size";
     let render = renderer(canvas);
-    if (!render) {
-      // No WebGL: the DOM title stays visible, so print need not wait for it.
-      canvas.closest(".title-cover").dataset.titleReady = "fallback";
-      return;
-    }
+    // No WebGL: the DOM title stays visible, so nothing waits for it.
+    if (!render) return;
     let raf = 0, lastSeconds = 0;
     let retained = false;
     const lifetime = new AbortController();
@@ -896,6 +892,12 @@ export default function titleGlass(deck) {
     const heading = cover.querySelector(".title-heading");
     const isPrint = !!canvas.closest(STILL);
     const staged = !!canvas.closest(PRINT_STAGE);
+    // deck.ready waits for the title on screen, or the print page's in print
+    // mode; not for the hidden stage or the Cmd+P copies.
+    const holdsReady = !isPrint || deck.print;
+    // Settles the wait of the request in flight. A newer request, the exit
+    // transition or cleanup ends it early; the newer request has its own wait.
+    let endRequest = () => {};
     const skip = throttle();
     function frame(time) {
       raf = 0;
@@ -912,11 +914,18 @@ export default function titleGlass(deck) {
       frame();
     }
     function requestTitle() {
-      cover.dataset.titleReady = 'pending';
+      endRequest();
+      let settle;
+      const ended = new Promise(resolve => (settle = resolve));
+      endRequest = settle;
+      // Does nothing once the deck is ready, so re-captures cost nothing here.
+      if (holdsReady) deck.waitFor(ended);
       captureController?.abort();
       cancelAnimationFrame(captureFrame);
       captureFrame = requestAnimationFrame(async () => {
-        // Not laid out yet: the ResizeObserver asks again once it has a size.
+        // Not laid out yet (e.g. the deck CSS has not applied): the
+        // ResizeObserver asks again once it has a size, and that request ends
+        // this one. Until then deck.ready keeps waiting.
         if (!canvas.clientWidth || !canvas.clientHeight) return;
         const controller = new AbortController();
         captureController = controller;
@@ -936,12 +945,10 @@ export default function titleGlass(deck) {
           // Copy in the same task: the WebGL drawing buffer is cleared after it.
           if (staged) still = copyCanvas(canvas);
           cover.setAttribute("data-title-captured", "");
-          cover.dataset.titleReady = 'ready';
         } catch (error) {
-          if (!controller.signal.aborted) {
-            cover.dataset.titleReady = 'fallback';
-            console.warn("Title capture:", error);
-          }
+          if (!controller.signal.aborted) console.warn("Title capture:", error);
+        } finally {
+          settle();
         }
       });
     }
@@ -975,6 +982,7 @@ export default function titleGlass(deck) {
           cancelAnimationFrame(raf);
           cancelAnimationFrame(captureFrame);
           captureController?.abort();
+          endRequest();
           resize.disconnect();
           mutations.disconnect();
           startSeconds = lastSeconds;
@@ -1016,6 +1024,7 @@ export default function titleGlass(deck) {
       lifetime.abort();
       captureController?.abort();
       cancelAnimationFrame(captureFrame);
+      endRequest();
       mutations.disconnect();
       document.fonts.removeEventListener("loadingdone", requestTitle);
       cover.removeAttribute("data-title-captured");
@@ -1144,6 +1153,7 @@ export default function titleGlass(deck) {
     stage?.remove();
     stage = still = null;
   };
-  // `glide pdf` prints once deck.ready resolves, which waits for this promise.
-  return deck.print ? titleSettled(deck.el).then(() => cleanup) : cleanup;
+  // In print mode mountPrint() has already given deck.waitFor each capture,
+  // so `glide pdf` waits for the titles.
+  return cleanup;
 }
