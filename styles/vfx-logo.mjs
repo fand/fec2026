@@ -15,13 +15,16 @@ export default function vfxLogo(deck) {
   // Sync, so glide gets the cleanup now; the glass loads in the background.
   function mount(img, section) {
     const entry = { vfx: null, dead: false };
-    // For the loader (settled.mjs): "pending" until the glass is drawn.
-    img.dataset.vfxReady = "pending";
+    // deck.ready (and the loader) waits until the glass is drawn or fails, or
+    // the slide is gone. Does nothing on later mounts, once the deck is ready.
+    let settle;
+    deck.waitFor(new Promise(resolve => (settle = resolve)));
     const cleanup = () => {
       entry.dead = true;
       entry.vfx?.destroy();
+      settle();
     };
-    load(img, section, entry, cleanup);
+    load(img, section, entry, cleanup).finally(settle);
     return cleanup;
   }
 
@@ -29,10 +32,7 @@ export default function vfxLogo(deck) {
     try {
       const [{ VFX }, { GlassEffect, LightStreakEffect }] = await loadLibs();
       await img.decode();
-      if (entry.dead || !img.isConnected) {
-        delete img.dataset.vfxReady;
-        return;
-      }
+      if (entry.dead || !img.isConnected) return;
 
       // The canvas lives inside the slide, so it moves with the slide in transitions.
       entry.vfx = new VFX({ wrapper: section ?? undefined, scrollPadding: false });
@@ -49,9 +49,7 @@ export default function vfxLogo(deck) {
           pitch: -20,
         }), new LightStreakEffect({ streaks:2, intensity: 0.9, density: 512, dispersion:-1.0, length: 500, threshold: 0.8 })],
       });
-      img.dataset.vfxReady = "ready";
     } catch (error) {
-      img.dataset.vfxReady = "fallback";
       cleanup();
       console.warn('VFX logo unavailable; showing plain image.', error);
     }
