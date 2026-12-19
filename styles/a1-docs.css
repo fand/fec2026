@@ -53,10 +53,6 @@
   --frame: 0.35rem;
 }
 #glide { font-family: Inter, "Noto Sans JP", sans-serif; }
-/* Glide sizes the stage with 100vh, which on mobile Chrome includes the space
-   under the address bar: centered slides sit low and the bottom is cut off.
-   dvh follows the visible area, like the fixed frame and footer. */
-body #stage { height: 100dvh; }
 
 /* CSS fallback until the template's opaque top-layer popover is mounted. */
 body:has(#glide:not([data-ready]))::before {
